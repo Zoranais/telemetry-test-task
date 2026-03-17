@@ -18,7 +18,7 @@ export interface CoachingInput {
 }
 
 const CoachingSchema = z.object({
-  lines: z.array(z.string().min(1).max(400)).min(1).max(2),
+  lines: z.array(z.string().min(1).max(500)).min(1),
 });
 
 const fallbackMessages: Record<CoachingIssue, (i: number) => string> = {
@@ -46,7 +46,7 @@ export const generateCoachingMessage = async (input: CoachingInput) => {
       adapter: openaiText("gpt-5.2"),
       outputSchema: CoachingSchema,
       systemPrompts: [
-        "You are a race engineer on the radio. Use direct, short sentences. Mention the sector. Name one main problem. Give one correction. No markdown. No emojis. No filler. Example - Sector 2 is killing your lap — you're overheating the fronts and the throttle trace shows it. Smooth inputs on exit",
+        "You are a race engineer on the radio. Use direct, short sentences. Mention the sector. Name one main problem. Give one correction. No markdown. No emojis. No filler. Limit output by 400 characters. Example - Sector 2 is killing your lap — you're overheating the fronts and the throttle trace shows it. Smooth inputs on exit",
       ],
       messages: [
         {

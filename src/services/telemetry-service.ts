@@ -104,7 +104,14 @@ const saveTelemetry = (frames: TelemetryFrame[]) => {
 };
 
 const getTelemetry = () => {
-  return [...telemetryStore];
+  return telemetryStore.map((lap) => ({
+    ...lap,
+    sectors: lap.sectors.map((sector) => ({ ...sector })),
+    frames: lap.frames?.map((frame) => ({
+      ...frame,
+      tyres: { ...frame.tyres },
+    })),
+  }));
 };
 
 const analyzeTelemetry = async () => {
@@ -122,7 +129,7 @@ const analyzeTelemetry = async () => {
 
   const bestLap = sorted[0];
   const worstLap = sorted[sorted.length - 1];
-  const problemSector = bestLap.sectors.reduce(
+  const problemSector = worstLap.sectors.reduce(
     (worst, sector) =>
       sector.time > worst.time
         ? { sector: sector.sector, time: sector.time }
